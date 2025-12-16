@@ -1,0 +1,61 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>daxgo WASM demo</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>daxgo WASM demo</h1>
+        <p>Upload CSV or JSON to create a small model, edit the JSON if needed and evaluate DAX expressions in the browser.</p>
+      </header>
+
+      <section class="controls">
+        <div class="row">
+          <label class="file">
+            <span>Upload CSV / JSON</span>
+            <input id="file" type="file" accept=".csv,application/json,text/csv" />
+          </label>
+          <div class="demos">
+            <label>Demos:</label>
+            <button class="demo-btn" data-demo="sales">Sales: Umsatz / Kategorie</button>
+            <button class="demo-btn" data-demo="sales-qty">Sales: Quantity examples</button>
+            <button class="demo-btn" data-demo="csv-sample">CSV Sample</button>
+          </div>
+        </div>
+
+        <div class="row">
+          <label>Table name: <input id="table-name" value="Sales" /></label>
+        </div>
+
+        <div class="row expr-row">
+          <input id="expr" placeholder="Enter DAX expression, e.g. SUM(Sales[Amount])" />
+          <button id="eval">Evaluate</button>
+        </div>
+      </section>
+
+      <section class="main">
+        <div class="panel">
+          <h3>Model JSON</h3>
+          <textarea id="model" rows="12"></textarea>
+          <div id="table-preview" class="table-preview"></div>
+          <div class="hint">You can edit the JSON before evaluation. Expected format: {"tables":{...},"measures":{...}}</div>
+        </div>
+
+        <div class="panel">
+          <h3>Result</h3>
+          <div id="out" class="out"></div>
+        </div>
+      </section>
+
+      <footer>
+        <small>WASM module: <code>main.wasm</code> — ensure `wasm_exec.js` is present.</small>
+      </footer>
+    </div>
+
+    <script src="wasm_exec.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
